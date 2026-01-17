@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: document-chatbot
+    ports:
+      - "3000:3000"
+      - "8000:8000"
+    environment:
+      - ANONYMIZED_TELEMETRY=False
+    env_file:
+      - .env
+    volumes:
+      - ./backend/storage:/app/backend/storage
+      - ./backend/chroma_data:/app/backend/chroma_data
+    # Extra host for accessing MongoDB on host machine if needed
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
