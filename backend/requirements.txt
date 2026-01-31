@@ -2,15 +2,18 @@
 fastapi==0.115.6
 uvicorn[standard]==0.34.0
 python-multipart==0.0.18
-pydantic==2.10.4
+pydantic[email]==2.10.4
 pydantic-settings==2.7.0
 
 # Database
 pymongo>=4.9,<4.10
+motor>=3.4.0
 chromadb==0.5.23
 
 # AI
+google-genai
 google-generativeai==0.8.3
+faster-whisper>=1.0.0
 
 # Document Parsing
 pdfplumber==0.11.4
@@ -31,3 +34,9 @@ python-jose[cryptography]==3.3.0
 pytest==8.3.4
 pytest-asyncio==0.24.0
 httpx==0.28.1
+
+# Auth
+passlib[bcrypt]==1.7.4
+python-jose[cryptography]==3.3.0
+python-multipart==0.0.18
+bcrypt==4.0.1

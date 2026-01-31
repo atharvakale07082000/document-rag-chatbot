@@ -3,13 +3,14 @@ MongoDB Database Connection
 Async MongoDB client using Motor.
 """
 import logging
-from pymongo import AsyncMongoClient, IndexModel, ASCENDING, DESCENDING
+from motor.motor_asyncio import AsyncIOMotorClient
+from pymongo import IndexModel, ASCENDING, DESCENDING
 from app.config import get_settings
 
 logger = logging.getLogger(__name__)
 
 # Global database client
-_client: AsyncMongoClient = None
+_client: AsyncIOMotorClient = None
 _database = None
 
 
@@ -19,7 +20,7 @@ async def connect_db() -> None:
     settings = get_settings()
     
     logger.info(f"Connecting to MongoDB at {settings.mongodb_uri}")
-    _client = AsyncMongoClient(settings.mongodb_uri)
+    _client = AsyncIOMotorClient(settings.mongodb_uri)
     _database = _client[settings.mongodb_db_name]
     
     # Test connection
@@ -61,7 +62,14 @@ async def create_indexes() -> None:
     conversations = _database.conversations
     await conversations.create_indexes([
         IndexModel([("session_id", ASCENDING)]),
+        IndexModel([("user_id", ASCENDING)]),
         IndexModel([("created_at", DESCENDING)]),
+    ])
+    
+    # Users collection indexes
+    users = _database.users
+    await users.create_indexes([
+        IndexModel([("email", ASCENDING)], unique=True),
     ])
     
     # Chat messages collection indexes

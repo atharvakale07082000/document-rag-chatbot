@@ -11,7 +11,8 @@ import time
 
 from app.config import get_settings
 from app.db.mongodb import connect_db, disconnect_db
-from app.routers import upload_router, documents_router, chat_router
+from app.db.mongodb import connect_db, disconnect_db
+from app.routers import upload_router, documents_router, chat_router, auth_router
 
 # Configure logging
 logging.basicConfig(
@@ -78,6 +79,7 @@ async def global_exception_handler(request: Request, exc: Exception):
 
 
 # Include routers
+app.include_router(auth_router)
 app.include_router(upload_router)
 app.include_router(documents_router)
 app.include_router(chat_router)

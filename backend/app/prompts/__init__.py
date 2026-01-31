@@ -23,10 +23,15 @@ def get_chat_prompts() -> Dict[str, Any]:
     return load_prompt_file("chat.yaml")
 
 
-def get_system_prompt() -> str:
+def get_system_prompt(mode: str = "rag") -> str:
     """Get the system prompt for chat."""
     prompts = get_chat_prompts()
-    return prompts["system"]["content"]
+    
+    key = f"system_{mode}"
+    if key not in prompts:
+        key = "system_rag" # fallback
+        
+    return prompts[key]["content"]
 
 
 def format_rag_prompt(context: str, question: str) -> str:

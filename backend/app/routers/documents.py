@@ -3,6 +3,7 @@ Documents Router
 Document management endpoints.
 """
 import logging
+import os
 from typing import Optional
 from fastapi import APIRouter, HTTPException, Query
 from bson import ObjectId
@@ -12,13 +13,18 @@ from app.models.document import Document, DocumentListResponse, DocumentStatus
 from app.services.vector_store import delete_document_chunks
 
 logger = logging.getLogger(__name__)
-router = APIRouter(prefix="/api", tags=["documents"])
+router = APIRouter(tags=["documents"])
 
+
+from app.auth.dependencies import get_current_user
+from app.db.models import UserModel
+from fastapi import Depends
 
 @router.get("/documents", response_model=DocumentListResponse)
 async def list_documents(
     session_id: str = Query(..., description="Session ID to filter documents"),
-    status: Optional[str] = Query(None, description="Filter by status")
+    status: Optional[str] = Query(None, description="Filter by status"),
+    current_user: UserModel = Depends(get_current_user)
 ):
     """
     List all documents for a session.
@@ -109,6 +115,15 @@ async def delete_document(document_id: str):
     
     # Delete document
     await documents_col.delete_one({"_id": obj_id})
+    
+    # Delete file from storage
+    file_path = doc.get("file_path")
+    if file_path and os.path.exists(file_path):
+        try:
+            os.remove(file_path)
+            logger.info(f"Deleted file {file_path}")
+        except Exception as e:
+            logger.error(f"Error deleting file {file_path}: {e}")
     
     logger.info(f"Deleted document {document_id} with {deleted_chunks} chunks")
     

@@ -51,7 +51,7 @@ class Conversation(BaseModel):
 class ChatRequest(BaseModel):
     """Request to chat endpoint."""
     question: str
-    session_id: str
+    session_id: Optional[str] = None
     conversation_id: Optional[str] = None
     document_ids: Optional[List[str]] = None
 

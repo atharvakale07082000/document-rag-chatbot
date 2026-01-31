@@ -44,10 +44,14 @@ class Settings(BaseSettings):
     # Embedding
     embedding_model: str = Field("text-embedding-004", env="EMBEDDING_MODEL")
     embedding_dimension: int = Field(768, env="EMBEDDING_DIMENSION")
-    
     # Chat
     top_k_chunks: int = Field(5, env="TOP_K_CHUNKS")
     max_context_tokens: int = Field(8000, env="MAX_CONTEXT_TOKENS")
+
+    # Auth
+    secret_key: str = Field("your-secret-key-please-change", env="SECRET_KEY")
+    algorithm: str = Field("HS256", env="ALGORITHM")
+    access_token_expire_minutes: int = Field(30, env="ACCESS_TOKEN_EXPIRE_MINUTES")
     
     @property
     def allowed_extensions_list(self) -> List[str]:

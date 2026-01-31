@@ -18,7 +18,7 @@ from app.services.ingestion import (
     process_document,
 )
 from app.services.retrieval import retrieve_context, RetrievalResult
-from app.services.gemini import generate_response_stream, generate_response_sync
+from app.services.gemini import generate_response_stream
 
 __all__ = [
     "parse_document",
@@ -38,5 +38,5 @@ __all__ = [
     "retrieve_context",
     "RetrievalResult",
     "generate_response_stream",
-    "generate_response_sync",
+
 ]

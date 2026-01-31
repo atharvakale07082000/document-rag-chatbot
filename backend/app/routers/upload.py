@@ -14,14 +14,19 @@ from app.services.ingestion import (
 from app.models.document import DocumentUploadResponse
 
 logger = logging.getLogger(__name__)
-router = APIRouter(prefix="/api", tags=["upload"])
+router = APIRouter(tags=["upload"])
 
+
+from app.auth.dependencies import get_current_user
+from app.db.models import UserModel
+from fastapi import Depends
 
 @router.post("/upload", response_model=DocumentUploadResponse)
 async def upload_document(
     background_tasks: BackgroundTasks,
     file: UploadFile = File(...),
-    session_id: str = Form(...)
+    session_id: str = Form(...),
+    current_user: UserModel = Depends(get_current_user)
 ):
     """
     Upload a document for processing.
